@@ -1,0 +1,8 @@
+node_modules/
+.tmp/
+shots/debug-*.png
+shots/_*
+*.log
+archive/
+submission/
+shots/

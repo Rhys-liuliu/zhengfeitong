@@ -1,0 +1,13 @@
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+const require = createRequire(import.meta.url);
+const { chromium } = require('D:/dsh/airgrid/node_modules/playwright-core');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true, args: ['--no-sandbox', '--disable-gpu'] });
+const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
+await page.goto(pathToFileURL(path.join(root, 'assets/cover.html')).href, { waitUntil: 'load' });
+await page.waitForTimeout(350);
+await page.screenshot({ path: path.join(root, 'assets/cover.png') });
+await browser.close();
+console.log('cover saved: assets/cover.png (1600×900)');

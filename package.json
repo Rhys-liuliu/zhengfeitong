@@ -1,0 +1,12 @@
+{
+  "name": "zhengfeitong",
+  "version": "1.0.0",
+  "private": true,
+  "description": "郑飞通 · 个人娱乐飞行报备助手（UOM 前置预审、空域冲突预检、AI 改方案、RID 电子车牌、可缩放精准空域沙盘）· 郑航×中源黑客松 2026 赛道 04",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test-engine.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "qa": "node scripts/qa-extra.mjs"
+  }
+}

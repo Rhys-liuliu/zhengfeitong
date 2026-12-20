@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1600px; height: 900px; overflow: hidden; position: relative;
+    font-family: "Microsoft YaHei", "HarmonyOS Sans SC", "PingFang SC", sans-serif;
+    background:
+      radial-gradient(900px 600px at 88% 42%, rgba(23,178,170,.28), transparent 62%),
+      radial-gradient(700px 500px at 76% -5%, rgba(44,152,211,.18), transparent 60%),
+      radial-gradient(600px 500px at -5% 90%, rgba(45,212,191,.10), transparent 60%),
+      linear-gradient(128deg, #071829 0%, #0b2238 48%, #0d2c43 100%);
+    color: #eaf6fd; -webkit-font-smoothing: antialiased;
+  }
+  .grid {
+    position: absolute; inset: 0; opacity: .28;
+    background-image: linear-gradient(rgba(122,190,214,.11) 1px, transparent 1px), linear-gradient(90deg, rgba(122,190,214,.11) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse at 64% 45%, #000 10%, transparent 76%);
+    mask-image: radial-gradient(ellipse at 64% 45%, #000 10%, transparent 76%);
+  }
+  .glow { position: absolute; border-radius: 50%; filter: blur(2px); }
+  .g1 { width: 560px; height: 560px; right: 60px; top: 155px; border: 1px solid rgba(94,234,212,.14); }
+  .g2 { width: 760px; height: 760px; right: -40px; top: 55px; border: 1px solid rgba(94,234,212,.08); }
+  .topbar { position: absolute; left: 82px; right: 82px; top: 54px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 15px; }
+  .mark { width: 58px; height: 58px; border-radius: 17px; border: 1px solid rgba(115,235,221,.38); background: linear-gradient(145deg, #123c59, #0a2238); display: grid; place-items: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 26px rgba(0,0,0,.28); }
+  .brand b { font-size: 26px; letter-spacing: 4px; font-weight: 800; display: block; line-height: 1.1; }
+  .brand span { font-size: 13px; color: #93b3c9; letter-spacing: 2.2px; display: block; margin-top: 5px; }
+  .topbar .event { text-align: right; font-size: 14px; color: #a6c3d7; line-height: 1.7; letter-spacing: 1px; }
+  .topbar .event b { color: #eaf8ff; font-weight: 700; }
+  .left { position: absolute; left: 86px; top: 173px; width: 800px; }
+  .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; letter-spacing: 3px; color: #62e4d6; background: rgba(45,212,191,.10); border: 1px solid rgba(94,234,212,.24); padding: 8px 15px; border-radius: 999px; }
+  h1 { font-size: 152px; font-weight: 900; letter-spacing: 14px; line-height: 1.05; margin: 24px 0 0 -7px; background: linear-gradient(100deg, #ffffff 5%, #d9fffb 45%, #64e6da 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 12px 30px rgba(23,178,170,.20)); }
+  .slogan { font-size: 45px; font-weight: 800; letter-spacing: 5px; color: #f3fbff; margin-top: 6px; }
+  .slogan em { font-style: normal; color: #62e4d6; }
+  .desc { font-size: 22px; color: #a7c3d7; letter-spacing: 1.3px; margin-top: 22px; }
+  .stats { display: flex; gap: 16px; margin-top: 44px; }
+  .stat { width: 236px; padding: 18px 19px 16px; background: rgba(255,255,255,.055); border: 1px solid rgba(154,209,228,.18); border-radius: 18px; backdrop-filter: blur(8px); }
+  .stat b { font-family: "Cascadia Code", Consolas, monospace; font-size: 34px; font-weight: 800; color: #78ecdf; display: block; letter-spacing: -1px; line-height: 1.1; }
+  .stat b.white { color: #f4fbff; }
+  .stat span { display: block; font-size: 15px; color: #a8c3d6; margin-top: 8px; letter-spacing: .5px; }
+  .chips { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+  .chip { font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px; color: #c9e2f0; border: 1px solid rgba(148,201,225,.22); background: rgba(255,255,255,.04); }
+  .chip.amber { color: #ffd89a; border-color: rgba(245,158,11,.3); background: rgba(245,158,11,.09); }
+  .bottomline { position: absolute; left: 86px; bottom: 48px; display: flex; align-items: center; gap: 16px; font-size: 15px; color: #91afc4; letter-spacing: 1.4px; }
+  .bottomline i { display: inline-block; width: 34px; height: 1px; background: rgba(126,232,220,.55); }
+  .bottomline b { color: #cfe8f5; font-weight: 600; }
+  .right { position: absolute; right: 70px; top: 142px; width: 610px; height: 650px; }
+  .radar { position: absolute; right: -44px; top: 28px; width: 590px; height: 590px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, rgba(45,212,191,.16) 0%, rgba(10,40,62,.55) 46%, rgba(7,25,42,.92) 72%); border: 1px solid rgba(101,228,215,.28); box-shadow: inset 0 0 80px rgba(45,212,191,.15), 0 30px 80px rgba(0,0,0,.3); overflow: hidden; }
+  .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(104,229,216,.19); }
+  .r1 { inset: 64px; } .r2 { inset: 136px; } .r3 { inset: 208px; } .r4 { inset: 280px; }
+  .cross-h, .cross-v { position: absolute; background: rgba(104,229,216,.11); }
+  .cross-h { left: 0; right: 0; top: 50%; height: 1px; } .cross-v { top: 0; bottom: 0; left: 50%; width: 1px; }
+  .sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 30deg at 50% 50%, transparent 0deg, rgba(94,234,212,.02) 260deg, rgba(94,234,212,.38) 350deg, transparent 360deg); }
+  .blip { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #7ef3e3; box-shadow: 0 0 0 6px rgba(126,243,227,.16), 0 0 22px rgba(126,243,227,.65); }
+  .blip.red { background: #ff9f9f; box-shadow: 0 0 0 6px rgba(255,142,142,.15), 0 0 22px rgba(255,159,159,.55); }
+  .blip.small { width: 5px; height: 5px; }
+  .radar-label { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 170px; height: 170px; border-radius: 50%; display: grid; place-items: center; background: rgba(8,30,48,.82); border: 1px solid rgba(101,228,215,.28); box-shadow: 0 0 40px rgba(23,178,170,.22); }
+  .radar-label div { text-align: center; }
+  .radar-label b { display: block; font-size: 46px; font-family: "Cascadia Code", Consolas, monospace; color: #7ff0e3; font-weight: 800; line-height: 1; }
+  .radar-label span { display: block; font-size: 13px; color: #9ec7d4; letter-spacing: 2px; margin-top: 8px; }
+  .card { position: absolute; left: 4px; bottom: 26px; width: 468px; background: rgba(7,26,43,.83); border: 1px solid rgba(124,206,219,.28); border-radius: 22px; padding: 20px 22px 18px; box-shadow: 0 26px 60px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.1); backdrop-filter: blur(14px); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }
+  .card-title { display: flex; align-items: center; gap: 9px; color: #82ebdf; font-size: 16px; font-weight: 700; letter-spacing: .6px; }
+  .card-title i { width: 28px; height: 28px; border-radius: 9px; background: linear-gradient(145deg, rgba(45,212,191,.26), rgba(29,155,209,.16)); border: 1px solid rgba(124,235,224,.28); display: grid; place-items: center; font-style: normal; color: #8ef3e8; }
+  .card-tag { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(45,212,191,.14); color: #90f0e5; border: 1px solid rgba(94,234,212,.24); }
+  .row { display: flex; align-items: center; gap: 9px; font-size: 15px; color: #d6e9f4; margin: 9px 0; line-height: 1.45; }
+  .row i { width: 18px; height: 18px; border-radius: 50%; background: rgba(45,212,191,.18); color: #7dece0; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; flex: none; }
+  .row b { color: #fff; font-weight: 700; }
+  .row .up { color: #74f0e1; font-weight: 700; }
+  .scorebox { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding-top: 13px; border-top: 1px solid rgba(148,201,225,.16); }
+  .scorebox .before { color: #ffb7b7; font-size: 13px; }
+  .scorebox .arrow { color: #7a9fb6; margin: 0 8px; }
+  .scorebox .after { color: #7df0d7; font-size: 26px; font-weight: 800; font-family: "Cascadia Code", Consolas, monospace; }
+  .scorebox .label { font-size: 13px; color: #93b7cb; font-weight: 600; }
+  .tagline-right { position: absolute; right: 88px; top: 88px; font-size: 13px; letter-spacing: 3px; color: rgba(175,215,233,.68); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="grid"></div><div class="glow g1"></div><div class="glow g2"></div>
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark">
+        <svg width="36" height="36" viewBox="0 0 48 48" fill="none"><path d="M24 4 40 10v11c0 10.5-6.7 17.7-16 23C14.7 38.7 8 31.5 8 21V10Z" fill="rgba(45,212,191,.14)" stroke="#62e4d6" stroke-width="1.7"/><path d="m15.5 29 8.5-17 8.5 17-8.5-4.4Z" fill="#60e3d5"/><circle cx="24" cy="24" r="2.3" fill="#0b1f33"/></svg>
+      </div>
+      <div><b>郑飞通</b><span>ZHENGFEI TONG · 低空报备助手</span></div>
+    </div>
+    <div class="event"><b>郑州航空工业管理学院 × 中源黑客松 2026</b><br/>赛道 04 · 低空经济与智慧空港</div>
+  </div>
+  <div class="left">
+    <div class="kicker">UOM 报备前置预审 · 空域冲突预检 · RID 电子车牌 · 高德底图精准沙盘</div>
+    <h1>郑飞通</h1>
+    <div class="slogan">让每一次起飞，<em>有备而来</em></div>
+    <div class="desc">个人娱乐飞行报备助手 ｜ 把 10 小时全天申请，改成 1 小时低风险窗口</div>
+    <div class="stats">
+      <div class="stat"><b>29 → 98</b><span>个人预审评分 · AI 一键改方案</span></div>
+      <div class="stat"><b class="white">10h → 1h</b><span>长时段压缩 · 冲突与预警清零</span></div>
+      <div class="stat"><b>80%–600%</b><span>地图缩放 · 拖拽平移 · 精确选点</span></div>
+    </div>
+    <div class="chips">
+      <span class="chip">高德地图底图 · 离线自动回退</span>
+      <span class="chip">混合 AI · 断网兜底</span>
+      <span class="chip">光标 0.00001° 经纬度读数</span>
+      <span class="chip amber">演示数据 · 不替代官方审批</span>
+    </div>
+  </div>
+  <div class="right">
+    <div class="tagline-right">LOW-ALTITUDE COMPLIANCE COPILOT</div>
+    <div class="radar">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div>
+      <div class="cross-h"></div><div class="cross-v"></div><div class="sweep"></div>
+      <div class="blip" style="left:31%;top:34%"></div>
+      <div class="blip small" style="left:72%;top:39%"></div>
+      <div class="blip small" style="left:62%;top:70%"></div>
+      <div class="blip red" style="left:74%;top:64%"></div>
+      <div class="blip small" style="left:24%;top:63%"></div>
+      <div class="radar-label"><div><b>98</b><span>PRE-FLIGHT SCORE</span></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title"><i>✦</i>AI 报备参谋 · 一键优化</div><span class="card-tag">已消解 7 项冲突</span></div>
+      <div class="row"><i>✓</i><span>长时段压缩：<b>09:00–19:00（10h）→ 11:15–12:15（1h）</b></span></div>
+      <div class="row"><i>✓</i><span>最大高度：<b>150 m → 100 m</b> · 合规降高</span></div>
+      <div class="row"><i>✓</i><span>RID 电子车牌：<b>广播开启 → 在线检测通过</b></span></div>
+      <div class="row"><i>✓</i><span>避开：<b>临时管制 · 人群密集 · 午后阵风 · 其他飞行任务</b></span></div>
+      <div class="scorebox"><div class="label">预审评分变化</div><div><span class="before">29 分 · 高风险</span><span class="arrow">→</span><span class="after">98 分</span></div></div>
+    </div>
+  </div>
+  <div class="bottomline"><i></i><span><b>郑州低空 · 个人娱乐飞行报备预检助手</b>　｜　让每一次起飞，有备而来　｜　郑飞通</span></div>
+</body>
+</html>
